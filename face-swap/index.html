@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="html-root">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Face Swap in Video — Mango.art</title>
-<meta name="description" content="Swap any face in a video in under 2 minutes. Step-by-step tutorial using Mango.art — no editing skills needed.">
+<meta name="description" id="page-desc" content="Swap any face in a video in under 2 minutes. Step-by-step tutorial — no editing skills needed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-:root{--bg:#0e1117;--bg2:#151820;--bg3:#1c2030;--border:rgba(255,255,255,0.08);--orange:#FF6B1A;--orange2:#e85a0a;--orange-dim:rgba(255,107,26,0.12);--white:#ffffff;--gray:#6b7280;--gray2:#9ca3af}
+:root{--bg:#0e1117;--bg2:#151820;--bg3:#1c2030;--border:rgba(255,255,255,0.08);--orange:#FF6B1A;--orange2:#e85a0a;--orange-dim:rgba(255,107,26,0.12);--white:#fff;--gray:#6b7280;--gray2:#9ca3af}
 body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;overflow-x:hidden}
 nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.nav-left{display:flex;align-items:center;gap:20px}
+.nav-left{display:flex;align-items:center;gap:16px}
 .nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:700;color:var(--white);letter-spacing:-0.02em}
 .nav-logo-icon{width:28px;height:28px;background:var(--orange);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
-.nav-back{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--gray2);text-decoration:none;padding:5px 10px;border-radius:7px;transition:all 0.15s;border-left:1px solid var(--border);padding-left:16px;margin-left:4px}
+.nav-back{font-size:13px;font-weight:500;color:var(--gray2);text-decoration:none;padding:5px 10px 5px 16px;border-radius:7px;transition:all 0.15s;border-left:1px solid var(--border)}
 .nav-back:hover{color:var(--white)}
 .nav-cat{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);padding-left:16px;border-left:1px solid var(--border)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-toggle{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.lang-btn{padding:5px 12px;font-size:12px;font-weight:700;color:var(--gray2);cursor:pointer;border:none;background:transparent;transition:all 0.15s;font-family:'Inter',sans-serif}
+.lang-btn.active{background:var(--orange);color:white}
 .btn-open{background:var(--orange);color:white;font-size:13px;font-weight:600;padding:7px 16px;border-radius:8px;text-decoration:none;transition:background 0.15s}
 .btn-open:hover{background:var(--orange2)}
 .page{max-width:720px;margin:0 auto;padding:48px 24px 100px}
@@ -30,7 +34,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
 h1{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:16px}
 h1 em{font-style:normal;color:var(--orange)}
-.hero-sub{font-size:15px;color:var(--gray2);line-height:1.7;margin-bottom:28px;font-weight:400}
+.hero-sub{font-size:15px;color:var(--gray2);line-height:1.7;margin-bottom:28px}
 .hero-meta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--gray);font-weight:500;padding-bottom:32px;border-bottom:1px solid var(--border);margin-bottom:44px;flex-wrap:wrap}
 .meta-dot{width:3px;height:3px;background:var(--border);border-radius:50%}
 .meta-pill{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:600;color:var(--gray2)}
@@ -66,6 +70,7 @@ h1 em{font-style:normal;color:var(--orange)}
 .back-block{margin-top:40px;padding-top:32px;border-top:1px solid var(--border);text-align:center}
 .back-link{font-size:13px;color:var(--gray2);text-decoration:none;font-weight:500;transition:color 0.15s}
 .back-link:hover{color:var(--orange)}
+@media(max-width:600px){.nav-cat{display:none}.page{padding:32px 16px 80px}}
 </style>
 </head>
 <body>
@@ -76,141 +81,187 @@ h1 em{font-style:normal;color:var(--orange)}
       <div class="nav-logo-icon">🥭</div>
       Mango.art
     </a>
-    <a href="/" class="nav-back">← All tutorials</a>
-    <span class="nav-cat">Face · Video</span>
+    <a href="/" class="nav-back" id="nav-back">← All tutorials</a>
+    <span class="nav-cat" id="nav-cat">Face · Video</span>
   </div>
-  <a href="https://mango.art" class="btn-open" target="_blank" id="nav-cta">Try it free</a>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    </div>
+    <a href="https://mango.art" class="btn-open" id="nav-cta">Try it free</a>
+  </div>
 </nav>
 
 <div class="page">
-
   <div class="breadcrumb">
-    <a href="/">Tutorials</a>
+    <a href="/" id="bc-home">Tutorials</a>
     <span class="bc-sep">/</span>
-    <span>Face Swap</span>
+    <span id="bc-current">Face Swap</span>
   </div>
 
-  <div class="hero-badge"><span class="badge-dot"></span> AI Tutorial · Free</div>
-  <h1>Swap any face in a video<br><em>in under 2 minutes</em></h1>
-  <p class="hero-sub">No editing experience needed. Just a photo of the face you want, and your video — here's the exact workflow I use every time.</p>
+  <div class="hero-badge"><span class="badge-dot"></span><span id="badge-label"> AI Tutorial · Free</span></div>
+  <h1 id="hero-h1"></h1>
+  <p class="hero-sub" id="hero-sub"></p>
 
   <div class="hero-meta">
-    <span>📋 4 steps</span>
+    <span id="meta-steps"></span>
     <span class="meta-dot"></span>
-    <span>⏱ 3 min read</span>
+    <span id="meta-time"></span>
     <span class="meta-dot"></span>
-    <span class="meta-pill">🟢 Beginner</span>
+    <span class="meta-pill" id="meta-level"></span>
   </div>
 
-  <div class="steps-label">The workflow</div>
+  <div class="steps-label" id="steps-label"></div>
+  <div id="steps-container"></div>
 
-  <!-- STEP 1 -->
-  <div class="step" data-i="0">
-    <div class="step-left">
-      <div class="step-num">01</div>
-      <div class="step-line"></div>
-    </div>
-    <div class="step-content">
-      <div class="step-title">Find or film your base video</div>
-      <div class="step-desc">You need a video where the face is clearly visible — front-facing works best. It can be a clip of yourself, a stock video, or anything you downloaded. Ideally 5–30 seconds. Longer is fine but the generation will take more time.</div>
-      <div class="tip-box">
-        <span class="tip-icon">💡</span>
-        <div>The clearer the face in your video, the better the result. Avoid heavy shadows or extreme angles for your first try.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 2 -->
-  <div class="step" data-i="1">
-    <div class="step-left">
-      <div class="step-num">02</div>
-      <div class="step-line"></div>
-    </div>
-    <div class="step-content">
-      <div class="step-title">Pick your face photo</div>
-      <div class="step-desc">Grab a photo of the face you want to swap in. A single clear photo is enough — a selfie, a portrait, or any image where the face is well-lit and front-facing. JPG or PNG both work fine.</div>
-      <div class="tip-box">
-        <span class="tip-icon">💡</span>
-        <div>Higher resolution = sharper result. A 1080p selfie will give you much better output than a tiny thumbnail.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 3 -->
-  <div class="step" data-i="2">
-    <div class="step-left">
-      <div class="step-num">03</div>
-      <div class="step-line"></div>
-    </div>
-    <div class="step-content">
-      <div class="step-title">Open Face Swap and upload both files</div>
-      <div class="step-desc">Head to the Face Swap section, upload your video and your face photo. The tool detects the face automatically — no manual selection needed. Hit generate and wait about 30–60 seconds depending on the length of your clip.</div>
-      <a href="https://mango.art" target="_blank" class="tool-link" id="tool-link">⚡ mango.art — open app</a>
-    </div>
-  </div>
-
-  <!-- STEP 4 -->
-  <div class="step step-last" data-i="3">
-    <div class="step-left">
-      <div class="step-num">04</div>
-      <div class="step-line"></div>
-    </div>
-    <div class="step-content">
-      <div class="step-title">Download and share</div>
-      <div class="step-desc">Once generated, preview the result directly in the app. If you're happy with it, download the MP4 and you're done. If the result isn't quite right, try with a different photo — lighting and angle make a big difference.</div>
-      <div class="prompt-box">
-        <div class="prompt-label">Ready-to-use caption for Instagram</div>
-        <div class="prompt-text" id="prompt1">POV: I used AI to swap my face into this video and it took literally 2 minutes 🤯 link in bio to try it for free</div>
-        <button class="copy-btn" onclick="copyText(this, document.getElementById('prompt1').textContent)">Copy</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTA -->
   <div class="cta-block">
-    <h2>Ready to try it yourself?</h2>
-    <p>Free credits included. No credit card required. Takes 30 seconds to get started.</p>
-    <a href="https://mango.art" class="cta-btn" id="cta-main">Start for free</a>
-    <div class="cta-fine">
-      <span>Free credits included</span>
-      <span>· No credit card</span>
-      <span>· 30 second setup</span>
-    </div>
+    <h2 id="cta-title"></h2>
+    <p id="cta-sub"></p>
+    <a href="#" class="cta-btn" id="cta-btn"></a>
+    <div class="cta-fine" id="cta-fine"></div>
   </div>
 
   <div class="back-block">
-    <a href="/" class="back-link">← Back to all tutorials</a>
+    <a href="/" class="back-link" id="back-link"></a>
   </div>
-
 </div>
 
 <script>
-// Inject ?ref= param into all CTAs
-const REF = new URLSearchParams(location.search).get('ref') || '';
+const T = {
+  en: {
+    badge: "AI Tutorial · Free",
+    h1: "Swap any face in a video <em>in under 2 minutes</em>",
+    sub: "No editing experience needed. Just a photo of the face you want and your video — here's the exact workflow I use every time.",
+    meta_steps: "4 steps", meta_time: "3 min read", meta_level: "Beginner",
+    steps_label: "The workflow",
+    prompt_label: "Ready-to-use caption",
+    copy_btn: "Copy", copied: "Copied!", open_app: "open app",
+    cta_title: "Ready to try it yourself?",
+    cta_sub: "Free credits included. No credit card required. Takes 30 seconds to get started.",
+    cta_btn: "Start for free",
+    fine: ["Free credits included", "No credit card", "30s setup"],
+    back: "Back to all tutorials", nav_back: "All tutorials",
+    nav_cat: "Face · Video", nav_cta: "Try it free",
+    breadcrumb: "Face Swap", bc_home: "Tutorials"
+  },
+  fr: {
+    badge: "Tutoriel IA · Gratuit",
+    h1: "Remplace n'importe quel visage dans une vidéo <em>en moins de 2 minutes</em>",
+    sub: "Aucune compétence en montage requise. Juste une photo du visage et ta vidéo — voici le workflow exact que j'utilise à chaque fois.",
+    meta_steps: "4 étapes", meta_time: "3 min", meta_level: "Débutant",
+    steps_label: "Le workflow",
+    prompt_label: "Légende prête à copier",
+    copy_btn: "Copier", copied: "Copié !", open_app: "ouvrir l'app",
+    cta_title: "Prêt à essayer ?",
+    cta_sub: "Crédits gratuits inclus. Sans carte bancaire. Prêt en 30 secondes.",
+    cta_btn: "Commencer gratuitement",
+    fine: ["Crédits gratuits inclus", "Sans carte bancaire", "30 secondes"],
+    back: "Retour aux tutoriels", nav_back: "Tous les tutoriels",
+    nav_cat: "Face · Vidéo", nav_cta: "Essayer gratuitement",
+    breadcrumb: "Face Swap", bc_home: "Tutoriels"
+  }
+};
+
+const STEPS = [
+  {
+    title_en: "Find or film your base video",
+    title_fr: "Trouve ou filme ta vidéo de base",
+    desc_en: "You need a video where the face is clearly visible — front-facing works best. It can be a clip of yourself, a stock video, or anything you downloaded. Ideally 5 to 30 seconds long.",
+    desc_fr: "Tu as besoin d'une vidéo où le visage est bien visible — de face, c'est l'idéal. Ça peut être un clip de toi, une vidéo stock, ou n'importe quoi que tu as téléchargé. Idéalement 5 à 30 secondes.",
+    tip_en: "The clearer the face in your video, the better the result. Avoid heavy shadows or extreme angles for your first try.",
+    tip_fr: "Plus le visage est net dans ta vidéo, meilleur sera le résultat. Évite les ombres marquées ou les angles extrêmes pour ton premier essai.",
+    prompt_en: null, prompt_fr: null, tool: false
+  },
+  {
+    title_en: "Pick your target face photo",
+    title_fr: "Choisis ta photo de visage cible",
+    desc_en: "Grab a photo of the face you want to swap in. A single clear photo is enough — a selfie, a portrait, or any well-lit front-facing image. JPG or PNG both work.",
+    desc_fr: "Prends une photo du visage que tu veux insérer. Une seule photo nette suffit — un selfie, un portrait, ou n'importe quelle image bien éclairée et de face. JPG ou PNG, les deux fonctionnent.",
+    tip_en: "Higher resolution = sharper result. A 1080p selfie will give much better output than a small thumbnail.",
+    tip_fr: "Meilleure résolution = résultat plus net. Un selfie en 1080p donnera un bien meilleur rendu qu'une petite miniature.",
+    prompt_en: null, prompt_fr: null, tool: false
+  },
+  {
+    title_en: "Upload both files and generate",
+    title_fr: "Upload les deux fichiers et génère",
+    desc_en: "Head to the Face Swap section, upload your video and your face photo. The tool detects the face automatically — no manual selection needed. Hit generate and wait 30 to 60 seconds.",
+    desc_fr: "Va dans la section Face Swap, uploade ta vidéo et ta photo de visage. L'outil détecte le visage automatiquement — pas de sélection manuelle. Lance la génération et attends 30 à 60 secondes.",
+    tip_en: null, tip_fr: null, prompt_en: null, prompt_fr: null, tool: true
+  },
+  {
+    title_en: "Preview, download and share",
+    title_fr: "Prévisualise, télécharge et partage",
+    desc_en: "Preview the result directly in the app. Happy with it? Download the MP4. If it's not quite right, try a different photo — lighting and angle make a big difference.",
+    desc_fr: "Prévisualise le résultat directement dans l'app. Ça te convient ? Télécharge le MP4. Si le résultat n'est pas parfait, essaie une autre photo — l'éclairage et l'angle font une grande différence.",
+    tip_en: null, tip_fr: null,
+    prompt_en: "POV: I used AI to swap my face into this video and it took literally 2 minutes 🤯 link in bio to try it for free",
+    prompt_fr: "POV : j'ai utilisé l'IA pour mettre mon visage dans cette vidéo en littéralement 2 minutes 🤯 lien en bio pour essayer gratuitement",
+    tool: false
+  }
+];
+
+const params  = new URLSearchParams(location.search);
+const REF     = params.get('ref') || '';
 const CTA_BASE = 'https://mango.art' + (REF ? '?ref=' + REF : '');
-['nav-cta','tool-link','cta-main'].forEach(id => {
-  const el = document.getElementById(id);
-  if(el) el.href = CTA_BASE;
-});
+let currentLang = params.get('lang') || 'en';
 
-// Scroll reveal
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.i || 0) * 100);
-    }
+function render(lang) {
+  const t = T[lang] || T.en;
+  currentLang = lang;
+  document.getElementById('html-root').lang = lang;
+  document.getElementById('nav-back').textContent = '← ' + t.nav_back;
+  document.getElementById('nav-cat').textContent = t.nav_cat;
+  document.getElementById('nav-cta').textContent = t.nav_cta;
+  document.getElementById('nav-cta').href = CTA_BASE;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+  document.getElementById('bc-home').textContent = t.bc_home;
+  document.getElementById('bc-current').textContent = t.breadcrumb;
+  document.getElementById('badge-label').textContent = ' ' + t.badge;
+  document.getElementById('hero-h1').innerHTML = t.h1;
+  document.getElementById('hero-sub').textContent = t.sub;
+  document.getElementById('meta-steps').textContent = '📋 ' + t.meta_steps;
+  document.getElementById('meta-time').textContent = '⏱ ' + t.meta_time;
+  document.getElementById('meta-level').textContent = '🟢 ' + t.meta_level;
+  document.getElementById('steps-label').textContent = t.steps_label;
+  document.getElementById('cta-title').textContent = t.cta_title;
+  document.getElementById('cta-sub').textContent = t.cta_sub;
+  document.getElementById('cta-btn').textContent = t.cta_btn;
+  document.getElementById('cta-btn').href = CTA_BASE;
+  document.getElementById('cta-fine').innerHTML = t.fine.map((f,i) => `<span>${i>0?'· ':''}${f}</span>`).join('');
+  document.getElementById('back-link').textContent = '← ' + t.back;
+
+  const c = document.getElementById('steps-container');
+  c.innerHTML = '';
+  STEPS.forEach((step, i) => {
+    const isLast = i === STEPS.length - 1;
+    const title  = step['title_'+lang]  || step.title_en;
+    const desc   = step['desc_'+lang]   || step.desc_en;
+    const tip    = step['tip_'+lang]    || null;
+    const prompt = step['prompt_'+lang] || null;
+    const tipHtml    = tip    ? `<div class="tip-box"><span class="tip-icon">💡</span><div>${tip}</div></div>` : '';
+    const promptHtml = prompt ? `<div class="prompt-box"><div class="prompt-label">${t.prompt_label}</div><div class="prompt-text" id="p${i}">${prompt}</div><button class="copy-btn" onclick="cp(this,'p${i}')">${t.copy_btn}</button></div>` : '';
+    const toolHtml   = step.tool ? `<a href="${CTA_BASE}" target="_blank" class="tool-link">⚡ mango.art — ${t.open_app} →</a>` : '';
+    c.innerHTML += `<div class="step${isLast?' step-last':''}" data-i="${i}"><div class="step-left"><div class="step-num">${String(i+1).padStart(2,'0')}</div><div class="step-line"></div></div><div class="step-content"><div class="step-title">${title}</div><div class="step-desc">${desc}</div>${tipHtml}${promptHtml}${toolHtml}</div></div>`;
   });
-}, {threshold: 0.1});
-document.querySelectorAll('.step').forEach(el => obs.observe(el));
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),parseInt(e.target.dataset.i||0)*100); }),{threshold:0.1});
+  document.querySelectorAll('.step').forEach(el=>obs.observe(el));
+}
 
-// Copy button
-function copyText(btn, text) {
-  navigator.clipboard.writeText(text.trim()).then(() => {
-    btn.textContent = 'Copied!';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+function setLang(lang) {
+  render(lang);
+  const url = new URL(location); url.searchParams.set('lang',lang); history.replaceState({},''  ,url);
+}
+
+function cp(btn, id) {
+  const t = T[currentLang]||T.en;
+  navigator.clipboard.writeText((document.getElementById(id)?.textContent||'').trim()).then(()=>{
+    btn.textContent=t.copied; btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent=t.copy_btn;btn.classList.remove('copied');},2000);
   });
 }
+
+render(currentLang);
 </script>
 </body>
 </html>
